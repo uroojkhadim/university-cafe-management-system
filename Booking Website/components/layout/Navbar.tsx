@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/shared/Button";
 import { generateWhatsAppLink } from "@/lib/whatsapp";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -13,7 +12,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/apartments", label: "Apartments" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About" },
   { href: "/location", label: "Location" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
@@ -26,7 +25,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,128 +43,157 @@ export function Navbar() {
   }, [open]);
 
   const isHome = pathname === "/";
-  const solid = scrolled || !isHome || open;
+  const elevated = scrolled || open || !isHome;
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 transition-colors duration-300",
-        solid
-          ? "border-b border-border bg-ivory/95 backdrop-blur-md"
-          : "bg-transparent",
-      )}
-    >
-      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
-        <Link
-          href="/"
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+        <div
           className={cn(
-            "font-[family-name:var(--font-serif)] text-xl tracking-wide transition-colors md:text-2xl",
-            solid ? "text-navy" : "text-ivory",
+            "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl border px-4 py-3 transition-all duration-500 md:px-6 md:py-3.5",
+            elevated
+              ? "border-white/50 bg-white/80 shadow-[0_12px_40px_-18px_rgba(26,35,50,0.45)] backdrop-blur-xl"
+              : "border-white/25 bg-white/15 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.45)] backdrop-blur-md",
           )}
         >
-          {siteConfig.name}
-        </Link>
+          <Link
+            href="/"
+            className="group flex min-w-0 flex-col leading-none"
+            aria-label={`${siteConfig.name} home`}
+          >
+            <span
+              className={cn(
+                "font-[family-name:var(--font-serif)] text-lg tracking-wide transition-colors md:text-xl",
+                elevated ? "text-navy" : "text-ivory",
+              )}
+            >
+              {siteConfig.name}
+            </span>
+            <span
+              className={cn(
+                "mt-1 text-[0.6rem] uppercase tracking-[0.22em] transition-colors",
+                elevated ? "text-gold" : "text-gold-soft",
+              )}
+            >
+              Centaurus Islamabad
+            </span>
+          </Link>
 
-        <nav
-          className="hidden items-center gap-6 lg:flex xl:gap-7"
-          aria-label="Primary"
-        >
-          {navLinks.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-[0.7rem] uppercase tracking-[0.16em] transition-colors",
-                  solid
-                    ? active
-                      ? "text-navy"
-                      : "text-muted hover:text-navy"
-                    : active
-                      ? "text-ivory"
-                      : "text-ivory/70 hover:text-ivory",
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+          <nav
+            className="hidden items-center gap-1 xl:flex"
+            aria-label="Primary"
+          >
+            {navLinks.map((link) => {
+              const active =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "rounded-full px-3 py-2 text-[0.68rem] uppercase tracking-[0.14em] transition-colors",
+                    elevated
+                      ? active
+                        ? "bg-navy/5 text-navy"
+                        : "text-muted hover:text-navy"
+                      : active
+                        ? "bg-white/15 text-ivory"
+                        : "text-ivory/75 hover:text-ivory",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href={generateWhatsAppLink()}
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="hidden items-center gap-2 lg:flex">
+            <a
+              href={generateWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "rounded-full px-3 py-2 text-[0.68rem] uppercase tracking-[0.12em] transition-colors",
+                elevated
+                  ? "text-muted hover:text-navy"
+                  : "text-ivory/80 hover:text-ivory",
+              )}
+            >
+              WhatsApp
+            </a>
+            <Link
+              href="/booking"
+              className="rounded-full bg-navy px-5 py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-soft"
+            >
+              Check Availability
+            </Link>
+          </div>
+
+          <button
+            type="button"
             className={cn(
-              "text-[0.7rem] uppercase tracking-[0.14em] transition-colors",
-              solid ? "text-muted hover:text-navy" : "text-ivory/80 hover:text-ivory",
+              "inline-flex size-11 items-center justify-center rounded-full border transition-colors lg:hidden",
+              elevated
+                ? "border-navy/10 text-navy"
+                : "border-white/30 text-ivory",
             )}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
           >
-            Book on WhatsApp
-          </a>
-          <Button
-            href="/booking"
-            size="sm"
-            variant={solid ? "primary" : "secondary"}
-          >
-            Check Availability
-          </Button>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          className={cn(
-            "inline-flex size-11 items-center justify-center lg:hidden",
-            solid ? "text-navy" : "text-ivory",
-          )}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
-      </div>
+      </header>
 
       <div
         className={cn(
-          "fixed inset-x-0 top-16 bottom-0 z-40 bg-navy transition-transform duration-300 ease-out lg:hidden",
-          open ? "translate-x-0" : "translate-x-full",
+          "fixed inset-0 z-40 bg-navy/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+        aria-hidden={!open}
+        onClick={() => setOpen(false)}
+      />
+
+      <div
+        className={cn(
+          "fixed inset-x-3 top-[4.75rem] z-40 max-h-[calc(100svh-5.5rem)] overflow-y-auto rounded-3xl border border-white/40 bg-white/85 p-6 shadow-[0_30px_80px_-30px_rgba(26,35,50,0.55)] backdrop-blur-2xl transition-all duration-300 lg:hidden",
+          open
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0",
         )}
         aria-hidden={!open}
       >
-        <nav
-          className="container-page flex h-full flex-col gap-1 overflow-y-auto py-8"
-          aria-label="Mobile"
-        >
+        <nav className="flex flex-col gap-1" aria-label="Mobile">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="border-b border-ivory/10 py-4 font-[family-name:var(--font-serif)] text-2xl text-ivory"
+              className="rounded-2xl px-3 py-3.5 font-[family-name:var(--font-serif)] text-2xl text-navy transition-colors hover:bg-cream"
             >
               {link.label}
             </Link>
           ))}
-          <div className="mt-8 flex flex-col gap-3">
-            <Button href="/booking" variant="gold">
-              Check Availability
-            </Button>
-            <Button
-              href={generateWhatsAppLink()}
-              variant="secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book on WhatsApp
-            </Button>
-          </div>
         </nav>
+        <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6">
+          <Link
+            href="/booking"
+            className="inline-flex items-center justify-center rounded-full bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory"
+          >
+            Check Availability
+          </Link>
+          <a
+            href={generateWhatsAppLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#128C7E]"
+          >
+            Book on WhatsApp
+          </a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }

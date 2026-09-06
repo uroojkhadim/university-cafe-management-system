@@ -53,21 +53,20 @@ export function BookingSearch({ className }: { className?: string }) {
   }
 
   return (
-    <section className={cn("relative z-10 -mt-10 md:-mt-14", className)}>
+    <section className={cn("relative z-10 -mt-16 md:-mt-20", className)}>
       <div className="container-page">
-        <div className="border border-border bg-ivory p-5 shadow-[0_20px_60px_-30px_rgba(26,35,50,0.45)] md:p-8">
+        <div className="glass-panel rounded-3xl border border-white/50 p-5 shadow-[0_30px_80px_-35px_rgba(26,35,50,0.55)] md:p-8">
           <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-gold">
-                Availability
+              <p className="text-[0.68rem] uppercase tracking-[0.22em] text-gold">
+                Reserve your stay
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-serif)] text-2xl text-navy md:text-3xl">
-                Plan your stay
+                Check availability
               </h2>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              Search is frontend-only for now. Availability will be confirmed by
-              the property after your request.
+              Availability is confirmed by the property after your request.
             </p>
           </div>
 
@@ -82,7 +81,7 @@ export function BookingSearch({ className }: { className?: string }) {
                   name="checkIn"
                   type="date"
                   required
-                  className="input-field"
+                  className="input-field rounded-xl bg-white/70"
                   aria-invalid={touched && !!error}
                 />
               </div>
@@ -95,7 +94,7 @@ export function BookingSearch({ className }: { className?: string }) {
                   name="checkOut"
                   type="date"
                   required
-                  className="input-field"
+                  className="input-field rounded-xl bg-white/70"
                   aria-invalid={touched && !!error}
                 />
               </div>
@@ -111,7 +110,7 @@ export function BookingSearch({ className }: { className?: string }) {
                   max={12}
                   defaultValue={2}
                   required
-                  className="input-field"
+                  className="input-field rounded-xl bg-white/70"
                 />
               </div>
               <div>
@@ -121,7 +120,7 @@ export function BookingSearch({ className }: { className?: string }) {
                 <select
                   id="apartmentType"
                   name="apartmentType"
-                  className="input-field"
+                  className="input-field rounded-xl bg-white/70"
                   defaultValue=""
                 >
                   <option value="">Any type</option>
@@ -136,7 +135,7 @@ export function BookingSearch({ className }: { className?: string }) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="inline-flex w-full items-center justify-center gap-2 bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-soft disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-navy-soft disabled:opacity-60"
                 >
                   <Search className="size-4" aria-hidden />
                   Search Availability

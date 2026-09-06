@@ -27,15 +27,15 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-navy text-ivory hover:bg-navy-soft border border-navy",
+    "bg-navy text-ivory hover:bg-navy-soft border border-navy rounded-full",
   secondary:
-    "bg-transparent text-ivory border border-ivory/70 hover:bg-ivory/10",
+    "bg-transparent text-ivory border border-ivory/70 hover:bg-ivory/10 rounded-full",
   ghost:
-    "bg-transparent text-charcoal hover:bg-cream border border-transparent",
+    "bg-transparent text-charcoal hover:bg-cream border border-transparent rounded-full",
   outline:
-    "bg-transparent text-navy border border-navy/30 hover:border-navy hover:bg-cream",
+    "bg-transparent text-navy border border-navy/30 hover:border-navy hover:bg-cream rounded-full",
   gold:
-    "bg-gold text-charcoal hover:bg-gold-soft border border-gold",
+    "bg-gold text-charcoal hover:bg-gold-soft border border-gold rounded-full",
 };
 
 const sizes: Record<ButtonSize, string> = {

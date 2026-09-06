@@ -35,7 +35,7 @@ export const siteConfig = {
       "This is a booking request only — not a confirmed reservation or payment.",
   },
   seo: {
-    siteUrl: "https://example.com",
+    siteUrl: "https://bookingwebsite-urooj-khadims-projects.vercel.app",
     defaultTitle: "Centaurus Residences | Furnished Apartments Islamabad",
     titleTemplate: "%s | Centaurus Residences",
   },
